@@ -28,6 +28,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--header-h);
   font-family: var(--font);
   font-weight: 400;
   font-size: 17px;
@@ -86,7 +87,6 @@ a {
   margin-inline: auto;
 }
 
-#inicio,
 #nosotros,
 #inspiracion,
 #distribucion {
@@ -110,12 +110,16 @@ a {
 }
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
-  background: var(--red);
-  color: var(--white);
   height: var(--header-h);
+  color: var(--white);
+  background: rgba(114, 1, 4, 0.58);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .header-bar {
@@ -283,6 +287,7 @@ a {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  margin-top: calc(-1 * var(--header-h));
   background: #140303;
 }
 
@@ -310,7 +315,7 @@ a {
   position: relative;
   z-index: 1;
   grid-template-columns: minmax(0, 36rem);
-  padding: 72px 0 120px;
+  padding: calc(var(--header-h) + 72px) 0 120px;
 }
 
 .product-grid {
@@ -414,9 +419,8 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  transform: scale(1.32);
+  transform: scale(1.2);
   transform-origin: right center;
-  filter: blur(16px);
   background: #140303;
 }
 
@@ -1012,7 +1016,9 @@ h2 {
     left: 0;
     right: 0;
     margin: 0;
-    background: var(--red);
+    background: rgba(90, 1, 2, 0.94);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
@@ -1044,9 +1050,7 @@ h2 {
   }
 
   .hero-video {
-    transform: scale(1.12);
-    transform-origin: center;
-    filter: blur(14px);
+    transform: none;
     object-position: 68% center;
   }
 
@@ -1395,7 +1399,5 @@ h2 {
 
   .hero-media {
     background: #140303 url("../images/hero-poster.jpg") right center / cover no-repeat;
-    filter: blur(16px);
-    transform: scale(1.08);
   }
 }
