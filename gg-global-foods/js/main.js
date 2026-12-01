@@ -97,16 +97,21 @@ function wireNav() {
 }
 
 function wireCarousel() {
-  const root = document.querySelector("[data-carousel]");
-  if (!root) return;
+  document.querySelectorAll("[data-carousel]").forEach(wireOneCarousel);
+}
+
+function wireOneCarousel(root) {
   const slides = [...root.querySelectorAll(".slide")];
   const next = root.querySelector("[data-carousel-next]");
   const prev = root.querySelector("[data-carousel-prev]");
-  const desktop = window.matchMedia("(min-width: 721px)");
+  if (!slides.length || !next || !prev) return;
   let index = 0;
 
   function visibleCount() {
-    return desktop.matches ? 3 : 1;
+    const preferred = Number(root.dataset.visible) || 3;
+    if (window.innerWidth < 721) return 1;
+    if (window.innerWidth < 980) return Math.min(2, preferred);
+    return preferred;
   }
 
   function render() {
@@ -125,7 +130,7 @@ function wireCarousel() {
 
   next.addEventListener("click", () => step(1));
   prev.addEventListener("click", () => step(-1));
-  desktop.addEventListener("change", render);
+  window.addEventListener("resize", render);
   render();
 }
 
