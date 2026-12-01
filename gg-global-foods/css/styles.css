@@ -399,9 +399,70 @@ h2 {
   object-fit: contain;
 }
 
+.hero-photo {
+  position: relative;
+  z-index: 1;
+  animation: hero-bob 4.6s ease-in-out infinite;
+}
+
 .hero-visual,
 .cup-visual {
   position: relative;
+}
+
+.fry-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fry-back {
+  z-index: 0;
+}
+
+.fry-front {
+  z-index: 2;
+}
+
+.fry {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: 100%;
+  transform-origin: center 6%;
+  animation: fry-fall var(--dur) linear var(--delay) infinite;
+}
+
+.fry img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes fry-fall {
+  0% {
+    transform: translate3d(0, -130%, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift), 115%, 0) rotate(calc(var(--spin) + 70deg));
+    opacity: 0;
+  }
+}
+
+@keyframes hero-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .attrs {
@@ -1123,6 +1184,11 @@ h2 {
   .cup-logo .logo-tag {
     display: none;
   }
+
+  .fry-back,
+  .fry-front .fry:nth-child(n + 4) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1132,5 +1198,14 @@ h2 {
 
   .btn-yellow:hover {
     transform: none;
+  }
+
+  .hero-photo,
+  .fry {
+    animation: none;
+  }
+
+  .fry-rain {
+    display: none;
   }
 }
