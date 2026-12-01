@@ -631,20 +631,20 @@ h2 {
 }
 
 .inspire-top {
-  grid-template-columns: minmax(280px, 480px) minmax(0, 1fr);
+  grid-template-columns: minmax(320px, 580px) minmax(0, 1fr);
 }
 
 .circle-frame {
   position: relative;
-  width: 480px;
-  height: 480px;
+  width: 580px;
+  height: 580px;
   justify-self: center;
 }
 
 .circle-frame::before,
 .circle-photo {
-  -webkit-mask: url("../assets/images/wave-circle.svg") center / 100% 100% no-repeat;
-  mask: url("../assets/images/wave-circle.svg") center / 100% 100% no-repeat;
+  -webkit-mask: url("../assets/images/wave-circle.svg?v=3") center / 100% 100% no-repeat;
+  mask: url("../assets/images/wave-circle.svg?v=3") center / 100% 100% no-repeat;
   -webkit-mask-mode: alpha;
   mask-mode: alpha;
 }
@@ -1123,8 +1123,8 @@ h2 {
   }
 
   .circle-frame {
-    width: min(420px, 88vw);
-    height: min(420px, 88vw);
+    width: min(520px, calc(100vw - 28px));
+    height: min(520px, calc(100vw - 28px));
   }
 
   .nosotros-grid .shot {
