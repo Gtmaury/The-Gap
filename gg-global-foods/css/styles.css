@@ -370,10 +370,17 @@ h2 {
 }
 
 .hero-photo,
-.cup-photo {
+.cup-photo,
+.hero-video {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+.hero-video {
+  display: block;
+  border-radius: 28px;
+  background: #3a1210;
 }
 
 .hero-visual,
@@ -1099,4 +1106,13 @@ h2 {
     transform: none;
   }
 
+  .hero-video {
+    display: none;
+  }
+
+  .hero-visual {
+    background: #3a1210 url("../images/hero-poster.jpg") center / cover no-repeat;
+    border-radius: 28px;
+    aspect-ratio: 16 / 9;
+  }
 }
