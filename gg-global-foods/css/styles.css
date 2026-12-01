@@ -629,13 +629,38 @@ h2 {
 }
 
 .inspire-top {
-  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 480px) minmax(0, 1fr);
+}
+
+.circle-frame {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  justify-self: center;
+}
+
+.circle-frame::before,
+.circle-photo {
+  -webkit-mask: url("../assets/images/wave-circle.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/images/wave-circle.svg") center / 100% 100% no-repeat;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
+
+.circle-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red-band);
+  filter: drop-shadow(0 16px 22px rgba(80, 10, 10, 0.18));
 }
 
 .circle-photo {
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
+  position: absolute;
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
+  max-width: none;
   object-fit: cover;
 }
 
@@ -1095,9 +1120,9 @@ h2 {
     text-align: left;
   }
 
-  .circle-photo {
-    width: min(320px, 78vw);
-    height: min(320px, 78vw);
+  .circle-frame {
+    width: min(420px, 88vw);
+    height: min(420px, 88vw);
   }
 
   .nosotros-grid .shot {
