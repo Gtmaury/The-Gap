@@ -117,12 +117,33 @@ a {
   z-index: 20;
   height: var(--header-h);
   color: var(--white);
-  background: rgba(114, 1, 4, 0.58);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: transparent;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 88px);
+  background: linear-gradient(
+    180deg,
+    rgba(114, 1, 4, 0.82) 0%,
+    rgba(114, 1, 4, 0.62) 46%,
+    rgba(114, 1, 4, 0.28) 72%,
+    rgba(114, 1, 4, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+  pointer-events: none;
 }
 
 .header-bar {
+  position: relative;
+  z-index: 1;
   height: 100%;
   display: flex;
   align-items: center;
