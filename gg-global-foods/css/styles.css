@@ -419,8 +419,6 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transform: translateX(8%) scale(1.04);
-  transform-origin: center center;
   background: #140303;
 }
 
@@ -1050,8 +1048,7 @@ h2 {
   }
 
   .hero-video {
-    transform: none;
-    object-position: 42% center;
+    object-position: center center;
   }
 
   .hero-grid,
@@ -1398,6 +1395,6 @@ h2 {
   }
 
   .hero-media {
-    background: #140303 url("../images/hero-poster.jpg") 68% center / cover no-repeat;
+    background: #140303 url("../images/hero-poster.jpg") center center / cover no-repeat;
   }
 }
