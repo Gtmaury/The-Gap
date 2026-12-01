@@ -114,12 +114,23 @@ function wireOneCarousel(root) {
     return preferred;
   }
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   function render() {
     const count = visibleCount();
+    const reduce = reduceMotion.matches;
     slides.forEach((slide, i) => {
       const pos = (i - index + slides.length) % slides.length;
-      slide.hidden = pos >= count;
+      const show = pos < count;
+      slide.hidden = !show;
       slide.style.order = String(pos);
+      slide.querySelectorAll("video").forEach((video) => {
+        if (!show || reduce) {
+          video.pause();
+          return;
+        }
+        video.play().catch(() => {});
+      });
     });
   }
 
