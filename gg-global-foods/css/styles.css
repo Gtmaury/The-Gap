@@ -234,13 +234,6 @@ a {
   height: 28px;
 }
 
-.wa {
-  width: 30px;
-  height: 30px;
-  flex: none;
-  display: block;
-}
-
 .btn-yellow {
   background: var(--yellow);
   color: var(--yellow-ink);
