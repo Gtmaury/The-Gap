@@ -471,7 +471,7 @@ h2 {
 }
 
 .nosotros-grid {
-  grid-template-columns: 48fr 52fr;
+  grid-template-columns: 54fr 46fr;
 }
 
 .shot {
@@ -482,7 +482,9 @@ h2 {
 }
 
 .nosotros-grid .shot {
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 480px;
+  object-fit: cover;
 }
 
 .section-title {
@@ -511,7 +513,10 @@ h2 {
 }
 
 .papas {
-  padding: 96px 0;
+  position: relative;
+  z-index: 2;
+  padding: 72px 0 64px;
+  overflow: visible;
 }
 
 .wave {
@@ -537,25 +542,33 @@ h2 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.05fr 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 560px) minmax(0, 0.92fr);
   align-items: center;
-  gap: 28px;
+  gap: 20px;
+}
+
+.papas-grid > div {
+  position: relative;
+  z-index: 3;
 }
 
 .papas-photo {
-  width: 100%;
-  max-width: none;
-  margin: 0 auto;
+  width: min(520px, 44vw);
+  height: 390px;
+  object-fit: cover;
+  object-position: center;
+  justify-self: center;
+  margin-block: -64px;
   pointer-events: none;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .features {
   display: grid;
   gap: 18px;
   position: relative;
-  z-index: 1;
+  z-index: 3;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -584,12 +597,12 @@ h2 {
 }
 
 .inspire-top {
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 360px minmax(0, 1fr);
 }
 
 .circle-photo {
-  width: 280px;
-  height: 280px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -627,21 +640,25 @@ h2 {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
 }
 
 .carousel-track {
   display: flex;
+  flex: 1 1 auto;
   gap: 12px;
   list-style: none;
   margin: 0;
   padding: 0;
-  min-height: 112px;
+  min-height: 148px;
   min-width: 0;
 }
 
 .slide {
-  flex: 0 0 160px;
-  height: 112px;
+  flex: 1 1 0;
+  max-width: 210px;
+  height: 148px;
+  min-width: 0;
 }
 
 .slide img {
@@ -678,16 +695,17 @@ h2 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: end;
   gap: 36px;
+  padding-right: 150px;
 }
 
 .cta-fries {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(340px, 42vw);
+  right: -120px;
+  bottom: -20px;
+  width: min(520px, 48vw);
   pointer-events: none;
   z-index: 0;
 }
@@ -1031,14 +1049,18 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .cta-grid {
+    padding-right: 0;
+  }
+
   .inspire-top {
     justify-items: center;
     text-align: left;
   }
 
   .circle-photo {
-    width: min(280px, 70vw);
-    height: min(280px, 70vw);
+    width: min(320px, 78vw);
+    height: min(320px, 78vw);
   }
 
   .nosotros-grid .shot {
@@ -1050,8 +1072,10 @@ h2 {
   }
 
   .papas-photo {
-    width: min(100%, 420px);
-    margin: 8px auto;
+    width: min(100%, 460px);
+    height: auto;
+    margin: 12px auto;
+    object-fit: contain;
   }
 
   .attrs-bar {
@@ -1113,6 +1137,7 @@ h2 {
 
   .slide {
     flex-basis: 100%;
+    max-width: none;
     height: 210px;
   }
 
