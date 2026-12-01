@@ -575,9 +575,9 @@ h2 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(320px, 640px) minmax(0, 0.78fr);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 560px) minmax(0, 0.92fr);
   align-items: center;
-  gap: 12px;
+  gap: 20px;
 }
 
 .papas-grid > div {
@@ -586,7 +586,7 @@ h2 {
 }
 
 .papas-photo {
-  width: min(640px, 100%);
+  width: min(520px, 100%);
   height: auto;
   object-fit: contain;
   justify-self: center;
@@ -1134,7 +1134,7 @@ h2 {
   }
 
   .papas-photo {
-    width: min(100%, 520px);
+    width: min(100%, 460px);
     height: auto;
     margin: 12px auto;
     object-fit: contain;
