@@ -22,6 +22,57 @@ function wireWhatsApp() {
   });
 }
 
+function isHomePath(pathname) {
+  return pathname === "/" || pathname.endsWith("/index.html");
+}
+
+function wireActiveSection() {
+  const header = document.querySelector(".site-header");
+  const here = window.location.pathname;
+  const items = [...document.querySelectorAll(".site-nav a")].flatMap((link) => {
+    const href = link.getAttribute("href");
+    if (!href || !href.includes("#")) return [];
+    const url = new URL(href, window.location.href);
+    const samePage = url.pathname === here || (isHomePath(url.pathname) && isHomePath(here));
+    const section = samePage ? document.getElementById(url.hash.slice(1)) : null;
+    return section ? [{ link, section }] : [];
+  });
+  if (items.length < 2) return;
+  items.sort((a, b) => a.section.offsetTop - b.section.offsetTop);
+
+  function setActive(current) {
+    items.forEach((item) => {
+      const on = item === current;
+      item.link.classList.toggle("is-active", on);
+      if (on) item.link.setAttribute("aria-current", "page");
+      else item.link.removeAttribute("aria-current");
+    });
+  }
+
+  function update() {
+    const offset = (header ? header.offsetHeight : 0) + 32;
+    const y = window.scrollY + offset;
+    let current = items[0];
+    items.forEach((item) => {
+      if (item.section.offsetTop <= y) current = item;
+    });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    setActive(atBottom ? items[items.length - 1] : current);
+  }
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      update();
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
 function wireNav() {
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".site-nav");
@@ -80,4 +131,5 @@ function wireCarousel() {
 
 wireWhatsApp();
 wireNav();
+wireActiveSection();
 wireCarousel();

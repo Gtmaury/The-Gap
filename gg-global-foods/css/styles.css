@@ -178,12 +178,13 @@ a {
 .site-nav a.is-active::after {
   content: "";
   position: absolute;
-  left: 15%;
-  right: 15%;
-  bottom: 8px;
+  left: 0;
+  right: 0;
+  bottom: 6px;
   height: 3px;
   border-radius: 2px;
   background: var(--yellow);
+  pointer-events: none;
 }
 
 .nav-toggle {
