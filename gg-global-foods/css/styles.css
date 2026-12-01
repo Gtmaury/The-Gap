@@ -129,20 +129,19 @@ a {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  background: var(--white);
-  border-radius: 16px;
-  padding: 5px 10px 6px;
   line-height: 0;
+  border-radius: 18px;
 }
 
 .logo img {
   display: block;
-  height: 92px;
+  height: 100px;
   width: auto;
+  border-radius: 18px;
 }
 
 .footer-brand .logo img {
-  height: 120px;
+  height: 132px;
 }
 
 .site-nav {
@@ -233,6 +232,13 @@ a {
 .btn .icon {
   width: 28px;
   height: 28px;
+}
+
+.wa {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: block;
 }
 
 .btn-yellow {
@@ -1091,7 +1097,7 @@ h2 {
   }
 
   .logo img {
-    height: 72px;
+    height: 78px;
   }
 }
 
