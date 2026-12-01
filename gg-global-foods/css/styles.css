@@ -549,7 +549,7 @@ h2 {
   position: relative;
   z-index: 2;
   padding: 72px 0 64px;
-  overflow: visible;
+  overflow-x: clip;
 }
 
 .wave {
@@ -569,6 +569,10 @@ h2 {
 .wave-bottom {
   bottom: 0;
   transform: scaleY(-1);
+}
+
+.papas > .wave {
+  z-index: 2;
 }
 
 .papas-grid {
@@ -594,7 +598,7 @@ h2 {
   pointer-events: none;
   position: relative;
   z-index: 2;
-  transform: scale(1.15);
+  transform: scale(1.3);
   transform-origin: center;
 }
 
