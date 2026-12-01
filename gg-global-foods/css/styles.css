@@ -94,8 +94,8 @@ a {
 }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   flex: none;
   stroke: currentColor;
   fill: none;
@@ -105,8 +105,8 @@ a {
 }
 
 .icon-sm {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
 }
 
 .site-header {
@@ -252,8 +252,8 @@ a {
 }
 
 .btn .icon {
-  width: 18px;
-  height: 18px;
+  width: 28px;
+  height: 28px;
 }
 
 .btn-yellow {
@@ -434,6 +434,11 @@ h2 {
   border-right: 0;
 }
 
+.attr .icon {
+  width: 44px;
+  height: 44px;
+}
+
 .attr strong {
   display: block;
   color: var(--ink);
@@ -559,8 +564,8 @@ h2 {
 }
 
 .feature .icon {
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
 }
 
 .inspire {
