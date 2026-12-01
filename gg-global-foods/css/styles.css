@@ -735,7 +735,7 @@ h2 {
 
 .cta-fries {
   position: absolute;
-  right: -120px;
+  right: -320px;
   bottom: -20px;
   width: min(520px, 48vw);
   pointer-events: none;
@@ -1084,6 +1084,10 @@ h2 {
 
   .cta-grid {
     padding-right: 0;
+  }
+
+  .cta-fries {
+    right: -120px;
   }
 
   .inspire-top {
