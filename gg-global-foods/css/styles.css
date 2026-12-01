@@ -414,8 +414,9 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  transform: scale(1.2);
+  transform: scale(1.32);
   transform-origin: right center;
+  filter: blur(16px);
   background: #140303;
 }
 
@@ -1044,7 +1045,9 @@ h2 {
   }
 
   .hero-video {
-    transform: none;
+    transform: scale(1.12);
+    transform-origin: center;
+    filter: blur(14px);
     object-position: 68% center;
   }
 
@@ -1393,5 +1396,7 @@ h2 {
 
   .hero-media {
     background: #140303 url("../images/hero-poster.jpg") right center / cover no-repeat;
+    filter: blur(16px);
+    transform: scale(1.08);
   }
 }
